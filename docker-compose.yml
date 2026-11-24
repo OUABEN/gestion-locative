@@ -156,7 +156,9 @@ services:
       QUITTANCES_DB_PASSWORD: ${POSTGRES_PASSWORD}
       # JWT commun (HS256, même JWT_SECRET que les autres services)
       JWT_MODE: COMMUN
-      # Services appelés : Loyers possède les baux et les paiements
+     # Flyway est l'unique source de vérité du schéma quittances
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+      SPRING_FLYWAY_BASELINE_VERSION: "0"      # Services appelés : Loyers possède les baux et les paiements
       BIENS_BASE_URL: ${BIENS_SERVICE_URL:-http://biens:8081}
       LOCATAIRES_BASE_URL: ${LOCATAIRES_SERVICE_URL:-http://locataires:8082}
       BAUX_BASE_URL: ${LOYERS_SERVICE_URL:-http://loyers:8083}
@@ -168,7 +170,11 @@ services:
       SPRING_MAIL_PORT: "1025"
       # TODO (Akram) : variables *_MODE, *_CHEMIN, *_TOKEN du mode HTTP réel
       # TODO (Akram) : décommenter quand le schéma de database/init/06_quittances.sql est validé
-      # SPRING_FLYWAY_ENABLED: "false"
+      PAIEMENTS_MODE: UTILISATEUR
+      LOCATAIRES_MODE: UTILISATEUR
+      BIENS_MODE: UTILISATEUR
+      BAUX_MODE: UTILISATEUR       # BAUX mode: variable name to confirm in application.yml
+      # *_CHEMIN: only if the defaults don't match the real endpoint      # SPRING_FLYWAY_ENABLED: "false"
     ports:
       - "8084:8084"
     depends_on:
