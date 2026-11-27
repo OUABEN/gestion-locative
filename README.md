@@ -42,8 +42,10 @@ L'API REST est alors accessible sur : `http://localhost:8082/api/v1/locataires`
 - `DELETE /api/v1/locataires/{id}` : Supprimer une fiche locataire
 - `GET /api/v1/locataires/{id}/quittance-summary` : Synthèse locataire pour le module Quittances
 
-## Décision à prendre : responsabilité du bail
+## Propriétaire de l'entité Bail
 
-Le code présent aujourd'hui place la création, la lecture, la liste et la mise à jour de statut des baux dans `backend_gestion_locataires` (modèle, service, contrôleur et routes Bail). Le contrôleur de bail interroge aussi Biens pour la disponibilité et la mise à jour du statut du logement. Le service Loyers conserve des identifiants `bailId` sur les échéances et paiements et consulte les informations du bail via son client externe. Quittances, de son côté, consomme une référence de bail pour préparer ses documents.
+Le code actuel contient un modèle Bail dans les services **Loyers** et **Locataires**. Loyers possède un modèle persistant en base et expose `POST /api/baux` pour créer un bail, `GET /api/baux` et `GET /api/baux/{id}` pour le consulter, et `POST /api/baux/{id}/terminer` pour le clôturer. À la création, Loyers consulte le locataire via `GET /api/locataires/{id}`, vérifie la disponibilité du bien via Biens, enregistre le bail, met à jour le statut du bien et peut générer l’échéance du mois.
 
-Cette description reflète l'organisation actuelle du code. La décision de conserver la responsabilité du bail dans Locataires ou de la déplacer vers Loyers reste à prendre par Ayoub et Ahmed.
+Locataires expose actuellement des routes Bail de lecture (`GET /api/baux`, `GET /api/baux/{id}`) et son service contient un jeu de baux de démonstration en mémoire. Son contrôleur contient également une fonction de création, mais elle n’est pas raccordée aux routes exposées. Quittances est configuré pour lire les données de bail via une URL configurable; les chemins et URL définis par défaut et ceux surchargés dans Compose ne sont pas identiques.
+
+**Décision appliquée pour ce correctif : Loyers est propriétaire des baux**, car il persiste les baux et expose les échéances et paiements qui en dépendent. Les routes de lecture de Locataires restent des données de démonstration et ne pilotent pas le scénario d'intégration.
