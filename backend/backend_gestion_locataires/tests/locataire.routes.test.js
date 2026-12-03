@@ -89,6 +89,25 @@ describe("Tests Unitaires & Routes - Locataires & Baux (Ahmed LAARIF)", () => {
     });
   });
 
+  describe('Filtrage LOCATAIRE explicite par lien email', () => {
+    test('retourne uniquement la fiche dont l’email correspond au compte', () => {
+      req.user = { sub: 'user-id-different-de-la-fiche', role: 'LOCATAIRE', email: 'YASSINE@MAIL.MA' };
+      locController.lister(req, res);
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+        total: 1,
+        data: [expect.objectContaining({ id: 'a1111111-1111-1111-1111-111111111111' })]
+      }));
+    });
+
+    test('ne retourne aucune fiche si le compte ne correspond à aucun locataire', () => {
+      req.user = { sub: 'compte-inconnu', role: 'LOCATAIRE', email: 'absent@example.test' };
+      locController.lister(req, res);
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ total: 0, data: [] }));
+    });
+  });
+
   describe('2. Endpoint GET /api/locataires/:id (Contrôle RBAC et inter-services)', () => {
     const existingId = 'a1111111-1111-1111-1111-111111111111';
     const otherId = 'a2222222-2222-2222-2222-222222222222';

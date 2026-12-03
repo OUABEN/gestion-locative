@@ -303,6 +303,11 @@ export const LocataireFormPage = () => {
               className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
             />
             {errors.email && <span className={styles.errorMsg}>{errors.email}</span>}
+            {!isEditMode && (
+              <p className={styles.docsSubtitle}>
+                Pour accéder à son espace et télécharger ses quittances, le locataire crée un compte avec cette même adresse e-mail.
+              </p>
+            )}
           </div>
 
           {/* Section Pièces justificatives */}

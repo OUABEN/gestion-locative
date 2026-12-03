@@ -89,10 +89,6 @@ class LocataireController {
         const all = Array.from(this.service.locataires.values());
         myLoc = all.find(l => l.email && l.email.toLowerCase() === userEmail.toLowerCase());
       }
-      if (!myLoc) {
-        // Fallback démo pour le locataire connecté
-        myLoc = Array.from(this.service.locataires.values())[0];
-      }
 
       const list = myLoc ? [myLoc] : [];
       return res.status(200).json({
