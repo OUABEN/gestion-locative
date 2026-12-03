@@ -51,7 +51,9 @@ const request = async (token, path, options = {}) => {
 
   const { method = 'GET', body, params, responseType = 'json' } = options;
   const headers = new Headers({ Authorization: `Bearer ${token}` });
-  const init = { method, headers };
+  // Keep Cloud Shell preview cookies when its proxy redirects through the
+  // authentication bridge before forwarding to the frontend container.
+  const init = { method, headers, credentials: 'include' };
 
   if (body !== undefined) {
     headers.set('Content-Type', 'application/json');
