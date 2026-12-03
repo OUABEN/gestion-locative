@@ -14,7 +14,7 @@ class EnvoiMailpitServiceTest {
     private final EmissionDemoService documents=mock(EmissionDemoService.class);
     private final TestingAuthenticationToken auth=new TestingAuthenticationToken("test","");
     private final UUID doc=UUID.randomUUID(),requete=UUID.randomUUID(),envoi=UUID.randomUUID();
-    private EnvoiMailpitService service(boolean actif,String mode) {return new EnvoiMailpitService(transactions,documents, documentsReels,actif,"127.0.0.1",mode,1025);}
+    private EnvoiMailpitService service(boolean actif,String mode) {return new EnvoiMailpitService(transactions,documents, documentsReels,actif,"127.0.0.1",mode,"127.0.0.1",1025);}
     @Test void refuseSansConfirmation(){
         var e=assertThrows(ResponseStatusException.class,()->service(true,"LOCAL").envoyer(auth,doc,requete,false));
         assertEquals(400,e.getStatusCode().value());verifyNoInteractions(transactions,documents);
@@ -51,7 +51,7 @@ class EnvoiMailpitServiceTest {
 
     private EnvoiMailpitService serviceReel(boolean actif, boolean emissionActive) {
         var service = new EnvoiMailpitService(
-                transactions, documents, documentsReels, actif, "0.0.0.0", "COMMUN", 1025);
+                transactions, documents, documentsReels, actif, "0.0.0.0", "COMMUN", "127.0.0.1", 1025);
 
         org.springframework.test.util.ReflectionTestUtils.setField(
                 service, "integrationReelle", true);

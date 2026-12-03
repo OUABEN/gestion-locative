@@ -31,14 +31,15 @@ public class EnvoiMailpitService {
     private final EnvoiMailpitTransactions transactions;
     private final EmissionDemoService documents;
     private final boolean actif;
-    private final String adresse,mode;
+    private final String adresse,mode,hote;
     private final int port;
     public EnvoiMailpitService(EnvoiMailpitTransactions transactions,EmissionDemoService documents, EmissionReelleService documentsReels,
         @Value("${DARLOC_MAILPIT_ACTIF:false}") boolean actif,
         @Value("${server.address:}") String adresse,
         @Value("${quittances.securite.mode:}") String mode,
+        @Value("${DARLOC_MAILPIT_HOTE:mailpit}") String hote,
         @Value("${DARLOC_MAILPIT_PORT:1025}") int port) {
-        this.transactions=transactions;this.documents=documents; this.documentsReels=documentsReels;this.actif=actif;this.adresse=adresse;this.mode=mode;this.port=port;
+        this.transactions=transactions;this.documents=documents; this.documentsReels=documentsReels;this.actif=actif;this.adresse=adresse;this.mode=mode;this.hote=hote;this.port=port;
     }
     public EnvoiMailpitTransactions.Envoi envoyer(Authentication auth, UUID document,UUID requete,Boolean confirmation) {
         if(requete==null || !Boolean.TRUE.equals(confirmation)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Confirmez l'envoi et fournissez son identifiant de requête.");
@@ -62,7 +63,7 @@ public class EnvoiMailpitService {
         if(!reservation.nouveau())return reservation.envoi(); // même requête : jamais de deuxième SMTP
         var envoi=reservation.envoi();
         JavaMailSenderImpl smtp=new JavaMailSenderImpl();
-        smtp.setHost((dockerDemo || modeReelAutorise) ? "mailpit" : "127.0.0.1");smtp.setPort(port);smtp.setDefaultEncoding("UTF-8");
+        smtp.setHost(modeDemoAutorise ? "127.0.0.1" : hote);smtp.setPort(port);smtp.setDefaultEncoding("UTF-8");
         var props=smtp.getJavaMailProperties();
         props.setProperty("mail.smtp.connectiontimeout","3000");props.setProperty("mail.smtp.timeout","5000");props.setProperty("mail.smtp.writetimeout","5000");
         jakarta.mail.internet.MimeMessage message;
