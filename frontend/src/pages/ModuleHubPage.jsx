@@ -37,7 +37,7 @@ const MODULES_CONFIG = {
     title: 'Gestion des Loyers & Paiements',
     badge: 'MODULE LOYERS · PORT 8083',
     icon: Wallet,
-    endpoint: '/api/loyers & /api/paiements',
+    endpoint: '/api/baux · /api/echeances · /api/paiements',
     description:
       'Suivez les échéances mensuelles, les encaissements de loyers en Dirhams (DH), les retards de paiement et le calcul du revenu réalisé.',
     highlights: [
