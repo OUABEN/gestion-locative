@@ -24,7 +24,7 @@ const MODULES_CONFIG = {
     title: 'Gestion des Locataires & Baux',
     badge: 'MODULE LOCATAIRES · PORT 8082',
     icon: Users,
-    endpoint: '/api/locataires & /api/baux',
+    endpoint: '/api/locataires & /api/loyers/baux',
     description:
       'Gérez les dossiers locataires (CIN, coordonnées), les contrats de bail actifs et leur rattachement aux biens disponibles ou occupés.',
     highlights: [
@@ -37,7 +37,7 @@ const MODULES_CONFIG = {
     title: 'Gestion des Loyers & Paiements',
     badge: 'MODULE LOYERS · PORT 8083',
     icon: Wallet,
-    endpoint: '/api/baux · /api/echeances · /api/paiements',
+    endpoint: '/api/loyers/baux · /api/loyers/echeances · /api/loyers/paiements',
     description:
       'Suivez les échéances mensuelles, les encaissements de loyers en Dirhams (DH), les retards de paiement et le calcul du revenu réalisé.',
     highlights: [

@@ -1,4 +1,5 @@
-const DEFAULT_BASE_URL = '/api/quittances/api/v1';
+const DEFAULT_BASE_URL = '/api/quittances';
+const DEFAULT_IDENTITY_BASE_URL = '/api/identite';
 
 export class QuittancesApiError extends Error {
   constructor(message, status, data) {
@@ -14,8 +15,14 @@ const getBaseUrl = () => {
   return configured.replace(/\/+$/, '');
 };
 
-const buildUrl = (path, params) => {
-  const url = `${getBaseUrl()}/${path.replace(/^\/+/, '')}`;
+const getIdentityBaseUrl = () => {
+  const configured = import.meta.env.VITE_API_IDENTITE_URL || DEFAULT_IDENTITY_BASE_URL;
+  return configured.replace(/\/+$/, '');
+};
+
+const buildUrl = (baseUrl, path, params) => {
+  const normalizedPath = path.replace(/^\/+/, '');
+  const url = normalizedPath ? `${baseUrl}/${normalizedPath}` : baseUrl;
   const query = new URLSearchParams();
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') {
@@ -51,16 +58,14 @@ const request = async (token, path, options = {}) => {
 
   const { method = 'GET', body, params, responseType = 'json' } = options;
   const headers = new Headers({ Authorization: `Bearer ${token}` });
-  // Keep Cloud Shell preview cookies when its proxy redirects through the
-  // authentication bridge before forwarding to the frontend container.
-  const init = { method, headers, credentials: 'include' };
+  const init = { method, headers };
 
   if (body !== undefined) {
     headers.set('Content-Type', 'application/json');
     init.body = JSON.stringify(body);
   }
 
-  const response = await fetch(buildUrl(path, params), init);
+  const response = await fetch(buildUrl(options.baseUrl || getBaseUrl(), path, params), init);
   if (!response.ok) {
     const data = await readErrorBody(response);
     throw new QuittancesApiError(
@@ -79,7 +84,7 @@ const request = async (token, path, options = {}) => {
 const documentPath = (id) => `quittances/${encodeURIComponent(id)}`;
 
 export const quittancesApi = {
-  getIdentity: (token) => request(token, 'identite'),
+  getIdentity: (token) => request(token, '', { baseUrl: getIdentityBaseUrl() }),
   list: (token, filters) => request(token, 'quittances', { params: filters }),
   createDraft: (token, body) => request(token, 'quittances', { method: 'POST', body }),
   getDocument: (token, id) => request(token, documentPath(id)),

@@ -5,8 +5,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BIENS_URL || '/api/biens';
 
 export const httpClient = axios.create({
   baseURL: API_BASE_URL,
-  // Cloud Shell may redirect preview requests through its auth-cookie bridge.
-  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },

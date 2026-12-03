@@ -7,26 +7,24 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/api/baux': {
+      '/api/loyers': {
         target: 'http://127.0.0.1:8083',
         changeOrigin: true,
-      },
-      '/api/echeances': {
-        target: 'http://127.0.0.1:8083',
-        changeOrigin: true,
-      },
-      '/api/paiements': {
-        target: 'http://127.0.0.1:8083',
-        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/loyers(?=\/|$)/, '/api'),
       },
       '/api/locataires': {
         target: 'http://127.0.0.1:8082',
         changeOrigin: true,
       },
+      '/api/identite': {
+        target: 'http://127.0.0.1:8084',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/identite(?=\/|$)/, '/api/v1/identite'),
+      },
       '/api/quittances': {
         target: 'http://127.0.0.1:8084',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/quittances(?=\/|$)/, ''),
+        rewrite: (path) => path.replace(/^\/api\/quittances(?=\/|$)/, '/api/v1'),
       },
       '/api': {
         target: 'http://127.0.0.1:8081',

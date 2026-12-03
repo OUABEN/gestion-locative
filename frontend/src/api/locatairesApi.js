@@ -1,7 +1,7 @@
 ﻿import { httpClient } from './httpClient';
 
 const API_BASE_URL = import.meta.env.VITE_API_LOCATAIRES_URL || '/api/locataires';
-const BAUX_BASE_URL = import.meta.env.VITE_API_BAUX_URL || '/api/baux';
+const BAUX_BASE_URL = import.meta.env.VITE_API_BAUX_URL || '/api/loyers/baux';
 
 const STORAGE_KEY = 'gl_locataires_store_v2';
 const BAUX_STORAGE_KEY = 'gl_baux_store_v2';

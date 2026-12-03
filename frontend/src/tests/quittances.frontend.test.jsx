@@ -280,7 +280,7 @@ describe('Client API Quittances', () => {
     await quittancesApi.list(TOKEN, { page: 2, taille: 10, bailId: 'BAIL-1' });
 
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toContain('/api/quittances/api/v1/quittances?');
+    expect(url).toContain('/api/quittances/quittances?');
     expect(url).toContain('page=2');
     expect(url).toContain('taille=10');
     expect(url).toContain('bailId=BAIL-1');
@@ -352,7 +352,7 @@ describe('Client API Quittances', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await expect(quittancesApi.previewDraft(TOKEN, 'doc-id')).resolves.toBe(pdf);
-    expect(fetchMock.mock.calls[0][0]).toBe('/api/quittances/api/v1/quittances/doc-id/preview');
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/quittances/quittances/doc-id/preview');
     expect(fetchMock.mock.calls[0][0]).not.toContain(TOKEN);
     expect(fetchMock.mock.calls[0][1].headers.get('Authorization')).toBe(`Bearer ${TOKEN}`);
   });

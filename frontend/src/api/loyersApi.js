@@ -1,7 +1,7 @@
 import { httpClient } from './httpClient';
 
 // Les appels passent par le serveur frontend (Nginx ou proxy Vite).
-const baseURL = import.meta.env.VITE_API_LOYERS_URL || '/api';
+const baseURL = import.meta.env.VITE_API_LOYERS_URL || '/api/loyers';
 const request = (method, path, config = {}) =>
   httpClient.request({ method, url: `/${path}`, baseURL, ...config });
 
