@@ -11,8 +11,8 @@ WORKDIR /app
 # Par défaut : chemins relatifs, relayés par nginx vers les microservices.
 ARG API_BIENS_URL=/api/biens
 ARG API_LOCATAIRES_URL=/api/locataires
-ARG API_LOYERS_URL=/api/loyers
-ARG API_QUITTANCES_URL=/api/quittances
+ARG API_LOYERS_URL=
+ARG API_QUITTANCES_URL=/api/quittances/api/v1
 ARG QUITTANCES_REAL_ISSUANCE=true
 
 # Exposées à la fois pour Vite (VITE_*) et Create React App (REACT_APP_*)

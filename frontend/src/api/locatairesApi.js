@@ -1,9 +1,7 @@
 ﻿import { httpClient } from './httpClient';
 
 const API_BASE_URL = import.meta.env.VITE_API_LOCATAIRES_URL || '/api/locataires';
-const DIRECT_BACKEND_URL = 'http://localhost:8082/api/locataires';
 const BAUX_BASE_URL = import.meta.env.VITE_API_BAUX_URL || '/api/baux';
-const DIRECT_BAUX_URL = 'http://localhost:8082/api/baux';
 
 const STORAGE_KEY = 'gl_locataires_store_v2';
 const BAUX_STORAGE_KEY = 'gl_baux_store_v2';
@@ -127,19 +125,6 @@ const locatairesRequest = async (config) => {
   try {
     return await httpClient(reqConfig);
   } catch (error) {
-    const isProxyFailure =
-      !error.response ||
-      error.response.status === 502 ||
-      error.response.status === 504 ||
-      (error.response.status === 500 && !error.response.data?.message);
-
-    if (isProxyFailure && !config._retriedDirect) {
-      return await httpClient({
-        ...reqConfig,
-        baseURL: DIRECT_BACKEND_URL,
-        _retriedDirect: true,
-      });
-    }
     throw error;
   }
 };
@@ -318,15 +303,7 @@ export const locatairesApi = {
       });
       if (response.data) return response.data;
     } catch {
-      try {
-        const directResp = await httpClient.get('', {
-          baseURL: DIRECT_BAUX_URL,
-          params: { locataireId },
-        });
-        if (directResp.data) return directResp.data;
-      } catch {
-        // fallback
-      }
+      // fallback
     }
     const baux = readLocalBaux();
     return baux.filter((b) => String(b.locataireId || b.locataire_id) === String(locataireId));
@@ -341,15 +318,7 @@ export const locatairesApi = {
       });
       if (response.data) return response.data;
     } catch {
-      try {
-        const directResp = await httpClient.get('', {
-          baseURL: DIRECT_BAUX_URL,
-          params,
-        });
-        if (directResp.data) return directResp.data;
-      } catch {
-        // fallback
-      }
+      // fallback
     }
     const baux = readLocalBaux();
     if (params.statut) {

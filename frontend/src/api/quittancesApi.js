@@ -10,7 +10,7 @@ export class QuittancesApiError extends Error {
 }
 
 const getBaseUrl = () => {
-  const configured = import.meta.env.VITE_QUITTANCES_API_BASE_URL || DEFAULT_BASE_URL;
+  const configured = import.meta.env.VITE_API_QUITTANCES_URL || DEFAULT_BASE_URL;
   return configured.replace(/\/+$/, '');
 };
 
