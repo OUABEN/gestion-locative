@@ -1,0 +1,301 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 872 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(OUTILS DE QUALITÉ LOGICIELLE — LOYERS) Tj
+/F1 10 Tf
+0 -28 Td
+(Module backend_gestion_loyers | Java / Spring Boot) Tj
+0 -15 Td
+(Mise à jour : 24 novembre 2026) Tj
+0 -15 Td
+0 -10 Td
+(PÉRIMÈTRE) Tj
+0 -15 Td
+(Ce rapport couvre uniquement le service Loyers & Paiements : échéances, encaissements,) Tj
+0 -15 Td
+(sécurité JWT, stockage PostgreSQL et client Bail vers Locataires.) Tj
+0 -15 Td
+0 -10 Td
+(ÉTAT DE CETTE MISE À JOUR) Tj
+0 -15 Td
+(NON TESTÉ — aucune suite Maven ni scénario Docker n’a été lancé pour produire ce document.) Tj
+0 -15 Td
+(Aucun total de tests passés, taux de couverture, résultat de charge ou certification n’est) Tj
+0 -15 Td
+(affirmé.) Tj
+0 -15 Td
+0 -10 Td
+(Les suites JUnit et commandes décrites ci-après sont repérées dans les sources du dépôt;) Tj
+0 -15 Td
+(leur présence n’atteste pas d’une exécution récente.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1294 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(1. STRATÉGIE ET SUITES JUNIT) Tj
+/F1 10 Tf
+0 -28 Td
+(JUnit 5, Mockito, AssertJ et Spring Boot Test sont déclarés dans le pom.xml de Loyers.) Tj
+0 -15 Td
+0 -10 Td
+(JwtServiceTest couvre la validation du secret, la lecture d’un jeton de service, le rejet) Tj
+0 -15 Td
+(d’un jeton signé avec une autre clé et le rejet d’un jeton expiré.) Tj
+0 -15 Td
+0 -10 Td
+(EcheanceStatutCalculatorTest couvre les états selon le montant réglé et la date limite, les) Tj
+0 -15 Td
+(cas de frontière autour du retard et l’ajustement d’un jour d’échéance qui dépasse la) Tj
+0 -15 Td
+(longueur du mois.) Tj
+0 -15 Td
+0 -10 Td
+(EcheanceServiceTest couvre la génération individuelle et mensuelle, le bail actif et les) Tj
+0 -15 Td
+(périodes couvertes, la prévention de doublons, la mise à jour des statuts et la recherche.) Tj
+0 -15 Td
+0 -10 Td
+(PaiementServiceTest couvre l’enregistrement total et partiel, le calcul du statut et du) Tj
+0 -15 Td
+(reste dû, les validations de date et de montant, les lectures et historiques.) Tj
+0 -15 Td
+0 -10 Td
+(Les tests sont unitaires et utilisent des dépendances simulées. Aucun scénario) Tj
+0 -15 Td
+(d’intégration avec PostgreSQL n’a été trouvé sous src/test lors de l’inspection.) Tj
+0 -15 Td
+0 -10 Td
+(RÉSULTAT D’EXÉCUTION : NON TESTÉ.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1103 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(2. COUVERTURE DES RÈGLES MÉTIER) Tj
+/F1 10 Tf
+0 -28 Td
+(Échéance mensuelle : date d’échéance configurable \(valeur par défaut : jour 5\), avec) Tj
+0 -15 Td
+(dernier jour du mois si le jour configuré n’existe pas.) Tj
+0 -15 Td
+0 -10 Td
+(Cycle d’état : A_PAYER jusqu’à la date limite incluse; EN_RETARD après la date limite;) Tj
+0 -15 Td
+(IMPAYEE après le délai configuré de 30 jours; PAYEE quand le total réglé atteint ou dépasse) Tj
+0 -15 Td
+(le montant dû.) Tj
+0 -15 Td
+0 -10 Td
+(Génération : seules les périodes couvertes par un bail actif sont générées; génération) Tj
+0 -15 Td
+(mensuelle idempotente vis-à-vis des échéances existantes. La base impose une contrainte) Tj
+0 -15 Td
+(unique sur bail_id, mois et année.) Tj
+0 -15 Td
+0 -10 Td
+(Paiements : montant positif, paiement partiel permis, date future refusée, dépassement du) Tj
+0 -15 Td
+(reste dû refusé et échéance déjà payée protégée.) Tj
+0 -15 Td
+0 -10 Td
+(Ces règles sont implémentées dans les services/calculateur et contraintes SQL. Elles ne) Tj
+0 -15 Td
+(constituent pas un résultat de test récent.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1045 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(3. OUTILS ET CONFIGURATION) Tj
+/F1 10 Tf
+0 -28 Td
+(MAVEN — build et exécution des tests du backend via le pom.xml.) Tj
+0 -15 Td
+(JUnit / Mockito / AssertJ — tests unitaires déterministes et isolation des dépendances.) Tj
+0 -15 Td
+(SPRING ACTUATOR — endpoint de santé /actuator/health; aussi utilisé par le healthcheck) Tj
+0 -15 Td
+(Docker configuré.) Tj
+0 -15 Td
+(POSTGRESQL — schéma décrit dans database/init/05_loyers_paiements.sql; contraintes de) Tj
+0 -15 Td
+(montant, statut et unicité; index sur bail et échéance.) Tj
+0 -15 Td
+(JWT — validation HS256 avec JWT_SECRET fourni par l’environnement; génération d’un jeton de) Tj
+0 -15 Td
+(service court pour interroger l’API de baux.) Tj
+0 -15 Td
+0 -10 Td
+(JaCoCo, Newman, JMeter et OWASP ZAP ne sont pas configurés dans le pom.xml de Loyers) Tj
+0 -15 Td
+(examiné. Aucun résultat de couverture, API, performance ou audit sécurité n’est donc) Tj
+0 -15 Td
+(attribué au module dans ce rapport.) Tj
+0 -15 Td
+0 -10 Td
+(RÉSULTAT DE BUILD / ANALYSE : NON TESTÉ.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 978 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(4. COMMANDES DE VALIDATION) Tj
+/F1 10 Tf
+0 -28 Td
+(Tests unitaires Maven :) Tj
+0 -15 Td
+(cd backend/backend_gestion_loyers) Tj
+0 -15 Td
+(mvn test) Tj
+0 -15 Td
+0 -10 Td
+(Build Maven :) Tj
+0 -15 Td
+(mvn package) Tj
+0 -15 Td
+0 -10 Td
+(Vérification de santé après démarrage du service :) Tj
+0 -15 Td
+(curl --fail http://localhost:8083/actuator/health) Tj
+0 -15 Td
+0 -10 Td
+(Démarrage de la stack \(si variables PostgreSQL et JWT_SECRET sont déjà fournies à) Tj
+0 -15 Td
+(l’environnement\) :) Tj
+0 -15 Td
+(docker compose up --build -d db locataires loyers) Tj
+0 -15 Td
+0 -10 Td
+(Puis consulter l’état : docker compose ps; docker compose logs --tail=100 loyers.) Tj
+0 -15 Td
+0 -10 Td
+(Les commandes ci-dessus sont proposées pour la reproduction; elles n’ont pas été exécutées) Tj
+0 -15 Td
+(pendant la génération de ce document. Le test HTTP de santé ne valide pas les appels réels) Tj
+0 -15 Td
+(à Locataires ni les parcours métier authentifiés.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1336 >>
+stream
+BT
+/F1 18 Tf
+45 790 Td
+(5. INTÉGRATION ET LIMITES) Tj
+/F1 10 Tf
+0 -28 Td
+(Le client Loyers utilise LOCATAIRES_SERVICE_URL et appelle GET /api/baux/{id} et GET) Tj
+0 -15 Td
+(/api/baux?statut=ACTIF. Il génère un jeton de service HS256 avec rôle GESTIONNAIRE.) Tj
+0 -15 Td
+0 -10 Td
+(Le module stocke bail_id comme UUID simple sans clé étrangère SQL; les données) Tj
+0 -15 Td
+(contractuelles de bail restent lues depuis Locataires dans le code présent. La) Tj
+0 -15 Td
+(responsabilité cible du bail reste une décision Ayoub/Ahmed.) Tj
+0 -15 Td
+0 -10 Td
+(Les rôles BAILLEUR et GESTIONNAIRE sont admis sur les contrôleurs d’échéances et de) Tj
+0 -15 Td
+(paiements. /actuator/health est public; les autres routes requièrent une authentification.) Tj
+0 -15 Td
+0 -10 Td
+(Les erreurs métier traitées utilisent ProblemDetail \(400, 404, 409 ou 503 selon le cas\). À) Tj
+0 -15 Td
+(vérifier avec les consommateurs si le format général de la plateforme {message, errors?}) Tj
+0 -15 Td
+(est attendu.) Tj
+0 -15 Td
+0 -10 Td
+(Le scénario Docker complet avec une vraie base, le relais du JWT vers Locataires et des) Tj
+0 -15 Td
+(données de bail valides reste NON TESTÉ.) Tj
+0 -15 Td
+0 -10 Td
+(Périmètre strict : ce rapport ne décrit pas les modules Biens, Locataires ou Quittances) Tj
+0 -15 Td
+(comme s’ils appartenaient au travail Loyers.) Tj
+0 -15 Td
+ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000154 00000 n 
+0000000224 00000 n 
+0000000350 00000 n 
+0000001273 00000 n 
+0000001399 00000 n 
+0000002745 00000 n 
+0000002871 00000 n 
+0000004026 00000 n 
+0000004154 00000 n 
+0000005252 00000 n 
+0000005380 00000 n 
+0000006410 00000 n 
+0000006538 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+7927
+%%EOF

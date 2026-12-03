@@ -1,52 +1,129 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="4.3018241">
-    <testsuite name="src/tests/biens.frontend.test.jsx" timestamp="2026-11-21T23:17:24.329Z" hostname="OUABEN" tests="14" failures="0" errors="0" skipped="0" time="4.3018241">
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; formatCurrency formate correctement les montants en Dirham (DH) et gère les valeurs nulles/NaN" time="0.1565551">
-        </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; formatSurface et formatDate gèrent les cas normaux et limites" time="0.039572">
-        </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; bienSchema (Zod) applique strictement les règles métier (surface &gt; 0, prixMensuel &gt;= 0, charges &gt;= 0)" time="0.0107042">
-        </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; decodeToken décode un JWT valide, détecte un token expiré et retourne null sur un token invalide" time="0.0271811">
-            <system-err>
-Erreur lors du décodage du token JWT : InvalidTokenError: Invalid token specified: missing part #2
-    at jwtDecode (file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/jwt-decode/build/esm/index.js:42:15)
-    at Module.decodeToken (C:/Users/Ahmed/GestionLocative-Locataires/frontend/src/utils/jwt.js:6:30)
-    at C:/Users/Ahmed/GestionLocative-Locataires/frontend/src/tests/biens.frontend.test.jsx:150:14
-    at file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
-    at file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
-    at file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
-    at new Promise (&lt;anonymous&gt;)
-    at runWithCancel (file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)
-    at file:///C:/Users/Ahmed/GestionLocative-Locataires/frontend/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20
-    at new Promise (&lt;anonymous&gt;)
-
-            </system-err>
-        </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. ProtectedRoute et RoleGuard (Contrôle des accès) &gt; redirige un utilisateur non authentifié vers /login" time="0.1951998">
+<testsuites name="vitest tests" tests="49" failures="0" errors="0" time="7.535124798">
+    <testsuite name="src/tests/auth-session.test.jsx" timestamp="2026-12-03T16:13:03.748Z" hostname="cs-614227380494-default" tests="12" failures="0" errors="0" skipped="0" time="2.585388195">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; établit la session à partir de la réponse réelle attendue de /api/auth/login" time="0.881794035">
             <system-err>
 ⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
 ⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
 
             </system-err>
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. ProtectedRoute et RoleGuard (Contrôle des accès) &gt; bloque le rôle LOCATAIRE sur les routes protégées par RoleGuard et autorise BAILLEUR" time="0.1073461">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; ne crée pas de session après un échec de connexion (401)" time="0.381380788">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 3. LoginPage (Connexion &amp; Inscription) &gt; affiche un message d’erreur lorsque la connexion échoue (401)" time="0.5515552">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; ne crée pas de session après un échec de connexion (500)" time="0.342973996">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 3. LoginPage (Connexion &amp; Inscription) &gt; redirige immédiatement vers le tableau de bord en 1 clic sur succès de connexion" time="0.1855966">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; ne crée pas de session après un échec de connexion (réseau)" time="0.278032038">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 4. BienFormPage (Validation métier, Barre Image &amp; Erreurs 400) &gt; valide surface &gt; 0 côté client et empêche l’envoi d’une surface négative ou nulle" time="0.8138474">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; n’annonce pas une inscription réussie et ne crée pas de session après une erreur serveur" time="0.567520073">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 4. BienFormPage (Validation métier, Barre Image &amp; Erreurs 400) &gt; permet de renseigner la barre image (imageUrl) et affiche les erreurs 400 renvoyées par le serveur" time="1.3571585">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; refuse les jetons sans rôle reconnu au lieu de choisir BAILLEUR" time="0.00171042">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche la liste des biens et filtre par recherche texte" time="0.5089277">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; efface au démarrage une session expirée et invite à se reconnecter" time="0.009613208">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche l’état vide lorsqu’aucun bien n’est retourné" time="0.0369158">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; transmet le jeton inchangé et ne rejoue pas une mutation après un 401" time="0.034281724">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche l’état d’erreur et permet de réessayer le chargement" time="0.1184366">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; ne masque pas les 401/403 de Biens par les replis locaux" time="0.010090238">
         </testcase>
-        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 6. DashboardPage (Calcul et affichage des KPI avec données mockées) &gt; calcule et affiche exactement le total (3), les disponibles (1), les loués (2) et le taux d’occupation arrondi (67%)" time="0.1799141">
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; ne transforme pas le 401 spécifique de Quittances en expiration de session commune" time="0.027653945">
+        </testcase>
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; synchronise le nettoyage du stockage lors de la déconnexion" time="0.042579472">
+        </testcase>
+        <testcase classname="src/tests/auth-session.test.jsx" name="Authentification et session commune &gt; authApi retourne le corps serveur sans transformation ni réponse de secours" time="0.001867979">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/biens.frontend.test.jsx" timestamp="2026-12-03T16:13:03.755Z" hostname="cs-614227380494-default" tests="14" failures="0" errors="0" skipped="0" time="2.963197235">
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; formatCurrency formate correctement les montants en Dirham (DH) et gère les valeurs nulles/NaN" time="0.018496376">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; formatSurface et formatDate gèrent les cas normaux et limites" time="0.007000569">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; bienSchema (Zod) applique strictement les règles métier (surface &gt; 0, prixMensuel &gt;= 0, charges &gt;= 0)" time="0.004207129">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. Utilitaires (format.js, validators.js, jwt.js) &gt; decodeToken décode un JWT valide, détecte un token expiré et retourne null sur un token invalide" time="0.00214379">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. ProtectedRoute et RoleGuard (Contrôle des accès) &gt; redirige un utilisateur non authentifié vers /login" time="0.069985336">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. ProtectedRoute et RoleGuard (Contrôle des accès) &gt; bloque le rôle LOCATAIRE sur les routes protégées par RoleGuard et autorise BAILLEUR" time="0.047603351">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 3. LoginPage (Connexion &amp; Inscription) &gt; affiche un message d’erreur lorsque la connexion échoue (401)" time="0.851396671">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 3. LoginPage (Connexion &amp; Inscription) &gt; redirige vers le tableau de bord après une réponse serveur valide" time="0.331863328">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 4. BienFormPage (Validation métier, Barre Image &amp; Erreurs 400) &gt; valide surface &gt; 0 côté client et empêche l’envoi d’une surface négative ou nulle" time="0.280845017">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 4. BienFormPage (Validation métier, Barre Image &amp; Erreurs 400) &gt; permet de renseigner la barre image (imageUrl) et affiche les erreurs 400 renvoyées par le serveur" time="0.63927873">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche la liste des biens et filtre par recherche texte" time="0.462733413">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche l’état vide lorsqu’aucun bien n’est retourné" time="0.022286796">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 5. BiensListPage (Rendu liste, Filtres, État vide, Erreur avec réessai) &gt; affiche l’état d’erreur et permet de réessayer le chargement" time="0.098229791">
+        </testcase>
+        <testcase classname="src/tests/biens.frontend.test.jsx" name="Frontend Gestion des Biens — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 6. DashboardPage (Calcul et affichage des KPI avec données mockées) &gt; calcule et affiche exactement le total (3), les disponibles (1), les loués (2) et le taux d’occupation arrondi (67%)" time="0.121029608">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/locataires.frontend.test.jsx" timestamp="2026-12-03T16:13:03.760Z" hostname="cs-614227380494-default" tests="7" failures="0" errors="0" skipped="0" time="0.218558479">
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. API Locataires (locatairesApi) &gt; getAll retourne la liste initiale des locataires" time="0.05314995">
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. API Locataires (locatairesApi) &gt; getById retrouve le locataire par identifiant" time="0.020278446">
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. API Locataires (locatairesApi) &gt; create refuse un CIN déjà existant avec une erreur 409" time="0.009621428">
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. API Locataires (locatairesApi) &gt; create ajoute un nouveau locataire avec CIN unique" time="0.013617358">
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 1. API Locataires (locatairesApi) &gt; getMe retourne le profil du locataire connecté" time="0.006185688">
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. Pages &amp; Composants Locataires &gt; LocatairesListPage affiche le titre et la barre de recherche" time="0.062075978">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/locataires.frontend.test.jsx" name="Frontend Module Locataires — Tests Unitaires &amp; Composants (Vitest + RTL) &gt; 2. Pages &amp; Composants Locataires &gt; LocataireFormPage affiche les champs obligatoires et le titre" time="0.049791951">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tests/quittances.frontend.test.jsx" timestamp="2026-12-03T16:13:03.765Z" hostname="cs-614227380494-default" tests="16" failures="0" errors="0" skipped="0" time="1.767980889">
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; transmet pagination, filtres et tris réellement disponibles" time="0.948308682">
+            <system-err>
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; envoie uniquement bailId et les dates pour préparer un brouillon" time="0.197261133">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; n’affiche aucune action d’écriture pour une identité LOCATAIRE" time="0.137463145">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; refuse explicitement un rôle que le backend Quittances ne prend pas en charge" time="0.0494346">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; affiche une seule erreur 403 pour un compte connecté sans accès documentaire" time="0.067198857">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; masque la préparation après un 403 métier sur la création" time="0.130687335">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Module Quittances — frontend React &gt; exige une confirmation explicite avant d’appeler la validation" time="0.210172801">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; transmet le jeton tel quel, sans ajouter de jeton à l’URL" time="0.004295609">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; envoie le corps exact de préparation sans montant calculé côté frontend" time="0.00193251">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; expose explicitement la réponse HTTP 401" time="0.00425039">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; expose explicitement la réponse HTTP 403" time="0.001508089">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; expose explicitement la réponse HTTP 409" time="0.00187173">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; expose explicitement la réponse HTTP 503" time="0.00136939">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; ne retente pas automatiquement une mutation après une erreur réseau" time="0.002172519">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; renvoie le binaire du PDF sans exposer le jeton dans son URL" time="0.00267165">
+        </testcase>
+        <testcase classname="src/tests/quittances.frontend.test.jsx" name="Client API Quittances &gt; décode une erreur JSON renvoyée à la place du binaire" time="0.001524259">
         </testcase>
     </testsuite>
 </testsuites>
