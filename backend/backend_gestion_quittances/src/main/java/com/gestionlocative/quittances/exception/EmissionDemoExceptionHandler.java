@@ -1,6 +1,7 @@
 package com.gestionlocative.quittances.exception;
 
 import com.gestionlocative.quittances.controller.EmissionDemoController;
+import com.gestionlocative.quittances.controller.EmissionReelleController;
 import org.springframework.http.*;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.*;
@@ -8,7 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-@RestControllerAdvice(assignableTypes = EmissionDemoController.class)
+@RestControllerAdvice(assignableTypes = {EmissionDemoController.class, EmissionReelleController.class})
 public class EmissionDemoExceptionHandler {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ProblemDetail> statut(ResponseStatusException e) {

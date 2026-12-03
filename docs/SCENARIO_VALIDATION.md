@@ -2,7 +2,7 @@
 
 ## Exécution Docker observée
 
-Le 27 novembre 2026, `docker compose config -q` a réussi et `docker compose up --build -d` a construit et démarré les services, y compris le frontend. Après création préalable du compte bailleur de test avec les variables déjà présentes dans l'environnement, `bash scripts/scenario.sh` a donné les résultats suivants :
+Le 27 novembre 2026, `docker compose config -q` et `docker compose up --build -d` ont réussi. Après création préalable du compte bailleur de test avec les variables déjà présentes dans l'environnement, puis préparation d'un certificat local par `scripts/prepare-dev-signature.sh`, `scripts/scenario.sh` a donné les résultats suivants :
 
 | Étape | Résultat Docker |
 |---|---|
@@ -17,21 +17,23 @@ Le 27 novembre 2026, `docker compose config -q` a réussi et `docker compose up 
 | Enregistrement du paiement | HTTP 201 OK |
 | Préparation de la quittance | HTTP 201 OK |
 | Validation de la quittance | HTTP 200 OK |
-| Émission du PDF de démonstration | HTTP 503 KO — « Signature de démonstration non activée sur ce serveur local. » |
+| Émission du PDF signée | HTTP 200 OK |
 | Téléchargement locataire | NON TESTÉ — le script ne disposait pas de `TENANT_EMAIL` et `TENANT_PASSWORD` |
-| Envoi via Mailpit | HTTP 503 KO — « Activez Mailpit dans la configuration locale. » |
+| Envoi via Mailpit | HTTP 200 OK |
 
 Avant la correction, le même parcours a reproduit HTTP 503 sur `POST /api/baux`. Les logs Loyers ont établi la cause : Java 17 `HttpURLConnection` via `SimpleClientHttpRequestFactory` refuse la méthode HTTP PATCH (`Invalid HTTP method: PATCH`). La disponibilité Biens répondait correctement; c'est l'appel `PATCH /api/biens/{id}/statut` qui échouait avant d'atteindre Biens.
 
-Les tests de rôles exécutés sur Docker ont renvoyé HTTP 403 pour la création de bail avec un JWT LOCATAIRE et HTTP 401 pour un JWT invalide. Le GET locataire a aussi renvoyé 403 pour le compte de contrôle non lié à une fiche locataire; l'accès LOCATAIRE n'est donc pas encore validé.
+Le certificat a d'abord été illisible pour le processus du conteneur (uid 10001) à cause des permissions 700/600; après modification du script pour fournir 755/644, l'émission signée et l'envoi Mailpit ont répondu 200. Le certificat est un artefact local de développement, ignoré par Git, et ne doit pas servir à signer en production.
+
+Les tests de rôles exécutés sur Docker ont renvoyé HTTP 403 pour la création de bail avec un JWT LOCATAIRE et HTTP 401 pour un JWT invalide. Le téléchargement locataire reste à valider après création du lien utilisateur-fiche locataire (étape suivante).
 
 ## Tests exécutés
 
 - Loyers : `mvn test` — 48 tests, 0 échec, 0 erreur, 0 ignoré.
 - La construction Docker de Loyers a réussi sur son runtime Java 17.
 - La construction Docker globale a réussi pour les cinq services backend et le frontend.
-- Les tests des autres services et le scénario complet ne sont pas encore validés.
+- Quittances : la commande doit utiliser une base dédiée `quittances_automatisation_test`, les variables `QUITTANCES_DB_*` et `JWT_MODE=COMMUN`. La dernière tentative a échoué parce que le conteneur PostgreSQL était arrêté (97 erreurs de contexte, connexion refusée); ce n'est pas un résultat de test valide et elle sera rejouée après redémarrage du stack.
 
 ## État local
 
-Le scénario complet hors Docker n'a pas encore été exécuté. L'hôte courant ne fournit pas `node`/`npm`; la vérification locale des services et du frontend reste à faire.
+Le scénario complet hors Docker n'a pas encore été exécuté. La vérification locale des services et du frontend reste à faire.

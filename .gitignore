@@ -38,3 +38,4 @@ desktop.ini
 # Environment and local configs
 .env
 .env.local
+storage/quittances-signing/

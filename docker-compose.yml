@@ -182,9 +182,15 @@ services:
       SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
       SPRING_FLYWAY_BASELINE_VERSION: "0"
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
-      # Envoi des e-mails via Mailpit (à ajuster si Akram utilise d'autres noms de propriétés)
-      SPRING_MAIL_HOST: mailpit
-      SPRING_MAIL_PORT: "1025"
+      # Émission et courrier réels réservés au certificat local de test configuré dans .env.
+      QUITTANCES_EMISSION_REELLE_ACTIVE: ${QUITTANCES_EMISSION_REELLE_ACTIVE:-false}
+      QUITTANCES_SIGNATURE_PATH: /run/gestion-locative/signing/darloc-dev.p12
+      QUITTANCES_SIGNATURE_ALIAS: ${QUITTANCES_SIGNATURE_ALIAS:-darloc-dev}
+      QUITTANCES_SIGNATURE_PASSWORD: ${QUITTANCES_SIGNATURE_PASSWORD:-}
+      QUITTANCES_SIGNATURE_CERT_SHA256: ${QUITTANCES_SIGNATURE_CERT_SHA256:-}
+      DARLOC_MAILPIT_ACTIF: "true"
+      DARLOC_MAILPIT_INTEGRATION_REELLE: "true"
+      DARLOC_MAILPIT_PORT: "1025"
     ports:
       - "8084:8084"
     depends_on:
@@ -192,6 +198,8 @@ services:
         condition: service_healthy
       mailpit:
         condition: service_started
+    volumes:
+      - ./storage/quittances-signing:/run/gestion-locative/signing:ro
     # TODO (Akram) : ajouter le healthcheck (/health ou /actuator/health)
     networks:
       - gl_network
