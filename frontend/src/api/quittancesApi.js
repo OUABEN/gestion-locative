@@ -58,7 +58,7 @@ const request = async (token, path, options = {}) => {
 
   const { method = 'GET', body, params, responseType = 'json' } = options;
   const headers = new Headers({ Authorization: `Bearer ${token}` });
-  const init = { method, headers };
+  const init = { method, headers, credentials: 'include' };
 
   if (body !== undefined) {
     headers.set('Content-Type', 'application/json');
