@@ -1,5 +1,9 @@
 # Validation du scénario de bout en bout
 
+## Rejeu après correction de l'identité bailleur (3 décembre 2026)
+
+Sur la stack Docker déjà démarrée, `scripts/scenario.sh` s'est terminé avec le code de sortie 0. Les étapes vérifiées ont toutes répondu comme attendu: identité Biens 200, paiement 201, préparation quittance 201, validation 200, émission PDF 200, téléchargement locataire 200 et envoi Mailpit 200; la création du bail, l'unicité CIN et le refus du second bail ont également passé. Le premier rejeu a exposé l'UUID historique non-RFC du compte seedé sur `/api/users/{id}`; la validation de cette route a été ajustée avant le rejeu réussi. Le build Quittances et le build TypeScript de Biens ont réussi.
+
 ## Docker
 
 Le 3 décembre 2026, `docker compose up --build -d` a construit et démarré les cinq services backend et le frontend. Le scénario a été exécuté avec un compte bailleur de test éphémère, puis une seconde fois via le reverse proxy du frontend. Toutes les étapes ont réussi dans les deux exécutions.

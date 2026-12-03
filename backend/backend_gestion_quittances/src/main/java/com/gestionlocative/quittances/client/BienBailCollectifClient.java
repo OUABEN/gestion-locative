@@ -22,13 +22,20 @@ public final class BienBailCollectifClient implements BienBailClient {
     private final RestClient baux;
     private final String cheminBien;
     private final String cheminBail;
+    private final String cheminUtilisateur;
 
     public BienBailCollectifClient(RestClient biens, String cheminBien,
-            RestClient baux, String cheminBail) {
+            RestClient baux, String cheminBail, String cheminUtilisateur) {
         this.biens = biens;
         this.cheminBien = cheminBien;
         this.baux = baux;
         this.cheminBail = cheminBail;
+        this.cheminUtilisateur = cheminUtilisateur;
+    }
+
+    public BienBailCollectifClient(RestClient biens, String cheminBien,
+            RestClient baux, String cheminBail) {
+        this(biens, cheminBien, baux, cheminBail, "/api/users/{id}");
     }
 
     public record FicheBien(String id, String adresse, String ville,
@@ -37,6 +44,8 @@ public final class BienBailCollectifClient implements BienBailClient {
     public record FicheBail(String id, String bienId, String locataireId,
             LocalDate dateDebut, LocalDate dateFin, BigDecimal montantLoyer,
             String statut) { }
+
+    public record FicheUtilisateur(String id, String nom, String prenom) { }
 
     private FicheBien lireBien(String id) {
         FicheBien bien = LectureApiExterne.lire(biens, "BIENS", cheminBien,
@@ -87,7 +96,7 @@ public final class BienBailCollectifClient implements BienBailClient {
         if (bien.charges() == null || bien.charges().signum() < 0) {
             throw LectureApiExterne.incoherence("BIENS");
         }
-        // L'identité provient du JWT vérifié; la propriété provient de Biens.
+        // Le JWT authentifie l'acteur; le référentiel Biens fournit le nom du propriétaire.
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         var lecteur = com.gestionlocative.quittances.security
                 .LecteurQuittances.depuis(auth);
@@ -105,21 +114,15 @@ public final class BienBailCollectifClient implements BienBailClient {
                     "Le bien n'appartient pas au bailleur authentifie.");
         }
 
-        if (lecteur.gestionnaire()) {
-            throw new com.gestionlocative.quittances.exception.ServiceExterneException(
-                    "BIENS",
-                    "IDENTITE_BAILLEUR_INDISPONIBLE",
-                    "Le referentiel doit fournir l'identite du proprietaire.",
-                    null);
-        }
-
-String nom = jwt.getToken().getClaimAsString("nom");
-        String prenom = jwt.getToken().getClaimAsString("prenom");
-        if (!LectureApiExterne.textePresent(nom) || !LectureApiExterne.textePresent(prenom)) {
-            throw new AccessDeniedException("Nom du bailleur absent du JWT vérifié.");
+        FicheUtilisateur bailleur = LectureApiExterne.lire(biens, "BIENS",
+                cheminUtilisateur, Map.of("id", bien.bailleurId()), FicheUtilisateur.class);
+        if (!bien.bailleurId().equals(bailleur.id())
+                || !LectureApiExterne.textePresent(bailleur.nom())
+                || !LectureApiExterne.textePresent(bailleur.prenom())) {
+            throw LectureApiExterne.incoherence("BIENS");
         }
         return new BailPeriode("1", id, bail.locataireId(), bail.bienId(),
-                bien.bailleurId(), prenom.trim() + " " + nom.trim(), bail.dateDebut(),
+                bien.bailleurId(), bailleur.prenom().trim() + " " + bailleur.nom().trim(), bail.dateDebut(),
                 bail.dateFin(), debut, fin, bail.montantLoyer(), bien.charges(), "MAD");
     }
 }

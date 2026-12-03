@@ -32,6 +32,9 @@ public class ReferentielsConfiguration {
     @Value("${DARLOC_BIEN_INTEGRATION_ID:}")
     private String bienIntegrationId = "";
 
+    @Value("${BIENS_UTILISATEUR_CHEMIN:/api/users/{id}}")
+    private String cheminUtilisateurBien = "/api/users/{id}";
+
     @Bean(name = "referentielsHttpTransport", destroyMethod = "close")
     public HttpClient referentielsHttpTransport() {
         return HttpClient.newBuilder()
@@ -99,7 +102,8 @@ public class ReferentielsConfiguration {
         }
 
         BienBailClient delegate = collectif
-                ? new BienBailCollectifClient(biensClient, biens.chemin(), bauxClient, baux.chemin())
+                ? new BienBailCollectifClient(biensClient, biens.chemin(), bauxClient,
+                        baux.chemin(), cheminUtilisateurBien)
                 : new HttpBienBailClient(biensClient, biens.chemin(), bauxClient, baux.chemin());
         return biensLocal ? new com.gestionlocative.quittances.client.BiensLocalClient(
                 delegate, biensClient, bienIntegrationId) : delegate;
