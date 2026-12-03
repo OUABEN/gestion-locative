@@ -216,6 +216,7 @@ services:
         API_LOCATAIRES_URL: ${FRONTEND_API_LOCATAIRES_URL:-/api/locataires}
         API_LOYERS_URL: ${FRONTEND_API_LOYERS_URL:-/api/loyers}
         API_QUITTANCES_URL: ${FRONTEND_API_QUITTANCES_URL:-/api/quittances}
+        QUITTANCES_REAL_ISSUANCE: ${FRONTEND_QUITTANCES_REAL_ISSUANCE:-true}
     image: gestion-locative/frontend:local
     restart: unless-stopped
     environment:

@@ -2,7 +2,7 @@
 
 ## Exécution Docker observée
 
-Le 3 décembre 2026, `docker compose up --build -d` a réussi pour les cinq services backend et le frontend. Avec un compte bailleur de test à mot de passe éphémère, et après préparation du certificat local par `scripts/prepare-dev-signature.sh`, `scripts/scenario.sh` a donné les résultats suivants :
+Le 3 décembre 2026, `docker compose up --build -d` a réussi pour les cinq services backend et le frontend. Avec un compte bailleur de test à mot de passe éphémère, et après préparation du certificat local par `scripts/prepare-dev-signature.sh`, `scripts/scenario.sh` a donné les résultats suivants. Une seconde exécution avec les cinq URLs dirigées vers `http://localhost:3000` a aussi passé toutes les étapes via le reverse proxy du frontend.
 
 | Étape | Résultat Docker |
 |---|---|
@@ -38,6 +38,7 @@ Le lien utilisateur-fiche locataire utilise l'adresse e-mail exacte, insensible 
 - Quittances : `mvn -q clean test` avec la base dédiée `quittances_automatisation_test`, les variables `QUITTANCES_DB_*` et `JWT_MODE=COMMUN` — 306 tests, 0 échec, 0 erreur, 0 ignoré.
 - Locataires : `npm test -- --runInBand` dans un conteneur Node 20 — 44 tests, 4 suites, tous réussis.
 - Biens : `npm test -- --runInBand` dans l'étape de build Node 20 du Dockerfile — 37 tests, 2 suites, tous réussis.
+- Frontend : `npm test` dans l'étape de build Node 20 — 49 tests, 4 fichiers, tous réussis. `npm run build` a aussi réussi dans Docker; Vite a signalé un chunk JavaScript supérieur à 500 kB.
 
 ## État local
 
