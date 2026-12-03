@@ -1,9 +1,9 @@
 import { httpClient } from './httpClient';
 
 // Les appels passent par le serveur frontend (Nginx ou proxy Vite).
-const baseURL = import.meta.env.VITE_API_LOYERS_URL || '';
+const baseURL = import.meta.env.VITE_API_LOYERS_URL || '/api';
 const request = (method, path, config = {}) =>
-  httpClient.request({ method, url: `/api/${path}`, ...(baseURL ? { baseURL } : {}), ...config });
+  httpClient.request({ method, url: `/${path}`, baseURL, ...config });
 
 export const loyersApi = {
   getEcheances: async (filters = {}) => {
