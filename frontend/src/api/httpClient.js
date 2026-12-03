@@ -5,6 +5,9 @@ const API_BASE_URL = import.meta.env.VITE_API_BIENS_URL || '/api/biens';
 
 export const httpClient = axios.create({
   baseURL: API_BASE_URL,
+  // Cloud Shell injects an XMLHttpRequest interceptor which can turn same-origin
+  // API requests into preview-auth redirects. Axios' Fetch adapter avoids it.
+  adapter: 'fetch',
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
