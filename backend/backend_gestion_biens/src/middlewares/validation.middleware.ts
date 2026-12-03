@@ -3,6 +3,22 @@ import { AppError } from "../utils/app-error";
 import { StatutBien } from "../models/bien.model";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// PostgreSQL UUID columns accept any hexadecimal UUID shape; legacy seeded user
+// IDs predate RFC version/variant bits, so user lookup validates the shape only.
+const UUID_SHAPE_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export const validateUuidShapeParam = (paramName = "id") => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    const value = req.params[paramName];
+    if (!value || !UUID_SHAPE_REGEX.test(value)) {
+      throw new AppError(
+        `L'identifiant '${value}' n'est pas un UUID valide pour le paramètre '${paramName}'.`,
+        400
+      );
+    }
+    next();
+  };
+};
 
 export const validateUuidParam = (paramName = "id") => {
   return (req: Request, _res: Response, next: NextFunction): void => {

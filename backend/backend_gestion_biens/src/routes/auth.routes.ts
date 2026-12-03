@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { AuthController } from "../controllers/auth.controller";
 import { authenticate, requireRole } from "../middlewares/auth.middleware";
-import { validateUuidParam } from "../middlewares/validation.middleware";
+import { validateUuidShapeParam } from "../middlewares/validation.middleware";
 
 export const authRouter = Router();
 export const userRouter = Router();
@@ -15,6 +15,6 @@ userRouter.get(
   "/:id",
   authenticate,
   requireRole("BAILLEUR", "GESTIONNAIRE"),
-  validateUuidParam("id"),
+  validateUuidShapeParam("id"),
   controller.getUserById
 );
